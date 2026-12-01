@@ -1,0 +1,206 @@
+\section{Realization by a graph}
+% lax begin Lax228581.TwinWidth
+For a partition of the vertex set, two distinct parts are red-adjacent when the edges between
+them are neither all present nor all absent. A contraction sequence starts with singleton parts
+and ends with one part, merging two parts at each step. Its width is the largest red degree of
+any part in any partition.
+% lax end
+Write $V(v)$ for the vertex set representing an event $v$.
+
+% lax begin Lax833301.Realization
+Choose an integer $t$, put $s=t^2$ and write $[t]=\{1,\ldots,t\}$. The choices below require
+$2^t-1\ge s$. For each expanded interval $I$ write $o_I,e_I$ for its endpoints and
+$\Lambda_I$ for its coordinate set. Add a private auxiliary event $q_I$ and the arc
+$e_I\to q_I$. For the graph, make the following vertices and edges.
+\begin{enumerate}
+\item[(i)] For every event $v$, including the auxiliary events, let
+\[
+ V(v)=\{(v,i,x):i\in[t],\ x\in\{0,1\}^t\}.
+\]
+Its $i$th fiber consists of the vertices with this fixed $i$. For every specified arc $u\to v$,
+join $(u,j,y)$ to $(v,i,x)$ exactly when $x_j=1$.
+\item[(ii)] For each $\lambda\in R^d$ and $j\in[t]$ add a vertex $a_{\lambda,j}$.
+\item[(iii)] For every interval $I$ make $s$ groups
+$W_{I,k}=\{w_{I,k,x}:x\in\{0,1\}^t\}$. Fix $i(k)\in[t]$ with exactly $s/t$ groups
+per index, and choose distinct nonzero words $\gamma(k)\in\{0,1\}^t$, $1\le k\le s$.
+Join $w_{I,k,x}$ to
+\begin{itemize}
+\item $(o_I,j,y)$ exactly when $y_{i(k)}=1$,
+\item $(q_I,j,y)$ exactly when $\gamma(k)_j=1$, and
+\item $a_{\lambda,j}$ exactly when $\lambda\in\Lambda_I$ and $x_j=1$.
+\end{itemize}
+\end{enumerate}
+All other pairs are nonedges. All groups $W_{I,k}$ together form an independent set.
+The opening-to-closing arcs in the skeleton are encoded by (i), including those implied by
+longer paths.
+% lax end
+
+% lax begin Lax833301Proofs.GraphOutput.write
+% lax begin Lax833301Proofs.PathBags.lift
+\paragraph{Pathwidth.} Start with the expanded skeleton decomposition before adding $q_I$.
+Replace each event in a bag by all its graph vertices. Add $V(q_I)$ and all the $W_{I,k}$
+to every bag for $o_I$ or $e_I$. The two bag intervals intersect because $o_I e_I$ is a
+skeleton edge.
+% lax end
+% lax begin Lax833301Proofs.PathBags.size
+Each original bag meets at most as many intervals as it has events, since all
+endpoints are distinct. Add all $a_{\lambda,j}$ to every bag. The resulting pathwidth is bounded
+in terms of $d,t$ and the decomposition is part of the reduction.
+% lax end
+% lax end
+
+\subsection{Reading a schedule from an arbitrary contraction sequence}
+Let $w$ be an integer with $2^t>w+3$. In a sequence of width at most $w$, denote by
+$\tau(v)$ the first partition index at which some fiber of $V(v)$ meets at most $w+2$
+parts. We use the following observation repeatedly. If two vertices in the same part have
+different adjacencies to every vertex of a set $S$, then every other part meeting $S$ is a red
+neighbor of their part. Hence $S$ meets at most $w+1$ parts.
+
+% lax begin Lax833301.ContractionBounds
+\begin{lemma}\label{lem:read}
+Every arc $u\to v$ has $\tau(u)<\tau(v)$. At any partition index $z$, call $I$ active when
+$\tau(o_I)\le z<\tau(e_I)$. If $b'$ active intervals use $\lambda$ and
+$\ell=\lfloor\log_2(w+2)\rfloor<t$, then the average red degree of the parts containing
+$a_{\lambda,1},\ldots,a_{\lambda,t}$, counted with multiplicity, is at least
+\[
+ b's(1-\ell/t)^2.
+\]
+\end{lemma}
+% lax end
+\begin{proof}
+% lax begin Lax833301.FiberObservation
+Just before $\tau(u)$, every fiber of $u$ meets more than $w+2$ parts. Two input words of
+$v$ differing at bit $j$ cannot occur in the same part, since the entire $j$th fiber of $u$
+distinguishes them. Thus every fiber of $v$ meets $2^t$ parts at that time. One contraction
+decreases its count by at most one, proving $\tau(v)>\tau(u)$.
+% lax end
+
+Fix an active $I$. At $\tau(o_I)$ one fiber of its opening meets at most $w+2$ parts.
+For each index $i$ for which $\bigcup_{k:i(k)=i}W_{I,k}$ meets more than $w+2$ parts,
+bit $i$ is constant among the words in this opening fiber in any one part. Indeed, the
+union distinguishes vertices differing in bit $i$.
+% lax begin Lax833301Proofs.RedCounting.projection
+If there are $h'$ such indices, all
+$2^{h'}$ joint bit patterns occur in the fiber, so $2^{h'}\le w+2$.
+% lax end
+Consequently at least
+$s(1-\ell/t)$ of the groups meet at most $w+2$ parts at $\tau(o_I)$, and still do so at $z$.
+
+% lax begin Lax833301Proofs.RedCounting.bound
+Within each such group, at most $\ell$ bit positions can be constant separately on every
+one of the parts meeting the group. The same projection count proves this, since every word
+occurs in the group. For each of the other at least $t-\ell$ positions $j$, one part contains
+group vertices with both values of bit $j$. It gives a red neighbor of the part of
+$a_{\lambda,j}$ provided the two parts are distinct.
+% lax end
+
+For distinctness, $z<\tau(e_I)<\tau(q_I)$, so each fiber of $q_I$ meets more than $w+2$
+parts. Different groups of $I$ are separated by a whole such fiber using a bit where their
+codes differ. A marker from $I$ and either a marker of a different interval or any vertex
+$a_{\lambda,j}$ are separated using a nonzero bit of its code, since the latter vertices are
+anticomplete to $V(q_I)$. Thus witnesses from different groups and different active intervals
+are distinct, and each is distinct from the part of the tested vertex. Summing over $j$ and
+dividing by $t$ proves the bound.
+\end{proof}
+
+% lax begin Lax833301Proofs.Reading.read
+Order the original expanded events by $\tau$, removing the auxiliary events. Within a tie
+put closings first, neutral events next and openings last. This order respects all precedences.
+For each coordinate the load in a tie group first falls and then rises. A peak in this order
+is therefore attained just before or just after a whole tie group, where it is exactly the
+active-interval count at a partition index. In particular, a negative instance supplies a
+partition to which Lemma~\ref{lem:read} applies with $b'\ge d+1$.
+% lax end
+
+\subsection{Constructing a contraction sequence from a satisfying order}
+% lax begin Lax833301.ContractionBounds
+\begin{lemma}\label{lem:contract}
+There is a constant $A_d$, independent of the 3-Partition instance and of $t$, such that a
+positive instance gives a graph of twin-width at most $11s+A_dt$.
+\end{lemma}
+% lax end
+\begin{proof}
+Use the recursive order in Lemma~\ref{lem:load}. Keep all $a_{\lambda,j}$ singleton until
+the end. At an ordinary event $v$ contract each fiber of $V(v)$ to one part. In each fiber
+successively add singletons to a single accumulating part. At an opening first contract
+each $W_{I,k}$ in this same fashion to one part, then process $V(o_I)$. Keep the $s$
+group parts distinct for the duration of $I$. Immediately after processing $V(e_I)$ process
+$V(q_I)$, then merge the $s$ group parts into a single part. These operations can all be
+completed before the next scheduled event. Call the group parts live from their construction
+until they are merged and put away at closing.
+
+Here are the details for storing the completed parts. Keep a completed event in its $t$ fiber
+parts while it has an unprocessed ordinary outneighbor other than a local $f$. Also keep
+$V(o_I)$, and $V(q_I)$ when processed, until the groups of $I$ are put away. All remaining
+completed parts can be collected as follows.
+\begin{itemize}
+\item Use one part for vertices anticomplete to every unprocessed event and every live or
+future group. A merged marker set can enter it immediately after processing $q_I$ and
+merging the groups. Its remaining neighbors are in completed events and among the
+designated singleton vertices.
+\item For each unprocessed $f$ with a processed predecessor use at most $t$ additional
+parts. The only vertices eligible for storage that have neighbors in an unprocessed event
+are in the fiber parts of the item closings that point to this particular $f$. Collect those
+of index $j$ in one part. On $V(f)$ they all have the same row, namely the input bit $j$,
+and they are anticomplete to every other unprocessed event and every live or future
+marker group. After the whole of $V(f)$ has been processed, these additional parts can
+enter the first part.
+\end{itemize}
+A part here is made on first use and enlarged by ordinary binary merges. When retiring $I$,
+put away the merged marker set before releasing its opening and auxiliary event for storage.
+When processing $f$, keep its additional parts separate through the whole processing of its
+fibers.
+
+The positive-order cut bound in Section~2 leaves at most $u_d$ completed events awaiting an
+ordinary outneighbor other than an $f$ in the original expanded graph. Adding $q_I$
+immediately after $e_I$ costs at most one further waiting event. Holding the events attached
+to live marker groups costs at most $2(11d+1)$ further events. At most $d$ collections for
+future events $f$ are required. Thus all the designated vertices, storage parts, held event
+parts and the accumulating parts of the current event together number at most $A_dt$ for a
+constant depending only on $d$. During a change of cut one may keep the held parts from the
+preceding cut until the new event is complete. Enlarging $A_d$ absorbs this allowance.
+
+The many remaining unmerged singletons contribute no red neighbors. An untouched event
+vertex sees any processed predecessor fiber uniformly, as its adjacency is determined by one
+fixed bit of its own word. The storage parts are also uniform on each untouched vertex,
+including those of a future $f$. Future successors are untouched by the event order. During
+the folding of a fiber, its remaining singletons satisfy the same assertions and are anticomplete
+to the accumulating part of their own event. For markers at the current opening, each entire
+group is uniform on each individual vertex of $V(o_I)$ and $V(q_I)$, and both these events
+are untouched while its groups are being formed. Groups of earlier active intervals have no
+other event neighbors. Aggregation across different groups of one interval waits until both
+attached events have been fully processed. These observations also apply to the singletons left
+during a group fold.
+
+It remains to count red neighbors among the live group parts. A designated vertex
+$a_{\lambda,j}$ has at most $s$ red neighbors among the group parts of each interval using
+$\lambda$, and none among the other live groups. At opening charge the operation to the cut
+just after the opening, and at closing to the cut just before the closing. The coordinate load
+is at most $11$. An event part can see live markers only for its own interval, if it belongs
+to an opening or its private auxiliary event. Storage parts and all marker parts are anticomplete
+to the live markers. Hence every red degree is at most $11s+A_dt$. After the last event only
+storage parts and the designated vertices need remain, and their total is at most $A_dt$,
+allowing the sequence to finish.
+\end{proof}
+
+\section{Choice of constants}
+% lax begin Lax833301Proofs.Constants.depth
+Choose an even integer $d>24c$ and write $w=ds/2$.
+% lax end
+% lax begin Lax833301Proofs.Constants.fiber
+For $s=t^2$ and fixed $d$, choose $t$ sufficiently large that $A_dt\le s$, that
+$2^t>w+3$ and $2^t-1\ge s$, and that
+\[
+ \frac{\log_2(w+2)}{t}<1-\frac1{\sqrt{2}}.
+\]
+% lax end
+% lax begin Lax833301Proofs.Hardness.hardness
+By Lemma~\ref{lem:contract} a positive instance has twin-width at most $k=12s$.
+If a negative instance admitted a sequence of width at most $w$, Lemmas~\ref{lem:load}
+and~\ref{lem:read} and the tie ordering would give a partition where some part has red
+degree greater than $(d+1)s/2>w$. Thus a negative instance has twin-width greater than
+$w>ck$. The graph and a path decomposition of width $p=p(d,t)$ are constructed in
+polynomial time for these fixed constants. This proves Theorem~\ref{thm:hard}.
+% lax end
+The ordinary decision problem with this fixed threshold $k$ is NP-complete on the same
+pathwidth class, since the sequence of merges is a polynomial certificate.

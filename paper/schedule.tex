@@ -1,0 +1,210 @@
+\section{A scheduling problem with seven types}
+% lax begin Lax833301.Schedules
+A template is a directed acyclic graph of events, with a neutral entry and exit and a directed
+path from the entry to each event and from each event to the exit (allowing paths of length
+zero). A schedule orders its events along the real line at distinct times, respecting its arcs.
+Some pairs of distinct events are the opening and closing of a blocker of a specified type. Each
+endpoint belongs to only one blocker. The opening precedes the closing, and the blocker
+is active in the open interval between them. Some of the remaining events are probes of a
+specified type. A probe succeeds if no blocker of its type is active at its time. The other events
+are neutral. We include the arc from opening to closing in the directed graph. We refer to its
+undirected graph, using only the specified arcs, as the skeleton.
+% lax end
+
+% lax begin Lax833301.ThreePartition
+We reduce from unary 3-Partition~\cite{gj}. The $3m$ positive integers $a_i$ satisfy
+$b/4<a_i<b/2$ and $\sum_i a_i=mb$. We ask for $m$ triples of sum $b$.
+% lax end
+Put $h=\lceil\log_2(3m)\rceil$, and give the items distinct binary names of length $h$.
+Our types are
+\[
+ R=\{a,b,L\}\cup\{T_{p,z}:p,z\in\{0,1\}\}.
+\]
+
+% lax begin Lax833301.Tracks
+\paragraph{Items and windows.} There are $3m+1$ boundary probes $P_0,\ldots,P_{3m}$ of
+type $L$, ordered by the track below. Window $j$ lies between $P_{j-1}$ and $P_j$.
+There are two neutral events $g,f$. For each item $i$ put in the arcs
+\[
+  P_0\to g\to o_i,\qquad e_i\to f\to P_{3m}.
+\]
+Item $i$ has a blocker of type $L$ with endpoints $o_i,e_i$. Between them is a chain
+of probes. Its first $h$ probes have types $T_{u\bmod 2,z_u}$ for $u=1,\ldots,h$,
+where $z_1\cdots z_h$ is its name. Its remaining probes spell $(ab)^{a_i}$.
+Use an arc for each consecutive pair in the chain, including its endpoints.
+The only arcs entering $f$ are the $e_i\to f$.
+
+\paragraph{Names.} In each window there are $h$ successive stages on a common track,
+numbered $1,\ldots,h$ within the window. Before the first stage a blocker of each of the
+four name types is present. In each stage replace each of these four blockers by a new
+blocker of the same type. Use neutral begin and end events for the stage, with all eight
+replacement events between them by direct arcs. Link the stages in order by an arc from
+one end to the next begin, inserting $P_j$ in this link at a window boundary. Initially
+the entry precedes the four initial openings, each of which precedes $P_0$, which precedes
+the first stage. Finally the last stage ends before $P_{3m}$, which precedes the four final
+closings, each preceding the exit.
+
+At stage $u$, the enabled types have parity $u\bmod 2$. For each of the two other
+types, open its new blocker before closing its old one. For the enabled types, abbreviate
+$T_{u\bmod 2,z}$ by $z$ and add the two arcs
+\[
+ \operatorname{open}(\mathrm{new}_0)\to\operatorname{close}(\mathrm{old}_1),
+ \qquad
+ \operatorname{open}(\mathrm{new}_1)\to\operatorname{close}(\mathrm{old}_0).
+\]
+At most one of the two enabled types can be free anywhere in this stage. Indeed, a free
+time for each would place both old closings before the corresponding new openings,
+creating a directed cycle with the two displayed inequalities. Either choice $z$ can be
+offered. Open the new blocker of type $1-z$, close the old blocker of type $z$, allow
+the desired probes, open the new blocker of type $z$, then close the old blocker of
+type $1-z$. The other two replacements can be performed beforehand.
+
+\paragraph{Sizes.} A second track has $n=2mb$ blockers $C_1,\ldots,C_n$. Their openings
+$s_v$ and closings $e'_v$ are ordered in the chain
+\[
+ s_1,s_2,e'_1,s_3,e'_2,\ldots,s_n,e'_{n-1},e'_n.
+\]
+Here the order after $s_1$ consists of the pairs $s_v,e'_{v-1}$ for $2\le v\le n$,
+followed by $e'_n$. Use only consecutive chain arcs and the opening-to-closing arcs.
+The type of $C_v$ is $b$ for odd $v$ and $a$ for even $v$. Between $s_1$ and $e'_n$
+there are $n$ successive slots in which just one size blocker is active. They offer the
+letters $a,b,a,b,\ldots$ in order. During each intervening overlap both letters are
+blocked. Put in
+\[
+ \mathrm{entry}\to s_1\to P_0,\quad P_{3m}\to e'_n\to\mathrm{exit},
+ \quad s_{2jb+1}\to P_{3j}\to e'_{2jb}\quad(1\le j<m).
+\]
+Thus every third window boundary is in the overlap separating two bins of $2b$ slots.
+These are all the connections between the two tracks apart from their common entry and
+exit. Both tracks progress in their indicated order. The resulting precedence constraints
+are acyclic, since the shared bin boundaries occur in the same order on both tracks and
+the item chains can be executed between $g$ and $f$.
+% lax end
+
+% lax begin Lax833301.BaseSchedule
+\begin{lemma}\label{lem:template}
+All probes can succeed if and only if the 3-Partition instance is positive. In a
+positive instance there is such a schedule with at most $11$ active blockers in total.
+In this schedule, after deleting the arcs into $f$, at every cut only a constant number of
+already executed events have a neighbor still to execute. The skeleton has a constructible
+path decomposition of absolute constant width on every instance.
+\end{lemma}
+% lax end
+\begin{proof}
+In a successful schedule each item is wholly in one window, since it blocks every boundary
+probe in its interior. Each of its name probes has to occur in a stage. Consecutive name
+probes use different parities. Thus each of the $h$ stages accommodates at most one probe
+of this item, and all $h$ are used. Each stage offers at most one name type throughout.
+Two items in one window would have the same name. There are as many items as windows,
+so each window contains exactly one item.
+
+In window order the size words of the items concatenate to an alternating word of length
+$2mb$. Two of its letters cannot lie in the same slot, as a slot offers only one type and all
+intervening letters would be in that same slot. Hence all slots are used, one letter each.
+The three windows in each bin therefore hold three items of total size $b$.
+
+Conversely, order the items by the triples of a partition. In each window open its item,
+advance the name stages choosing the bits of this item, then process its size word in successive
+slots and close the item. Between words the size track can wait. At the end of a bin, put
+its common boundary in the required overlap. The first boundary can be executed in the first
+slot and the last boundary in the last slot. This schedule has at most $8$ name blockers,
+$2$ size blockers and $1$ item blocker active. In particular, the two tracks enter each new
+bin together.
+
+For the assertion about cuts, each track separately has a constant boundary. On the name
+track arcs span at most two adjacent stages and their boundary probe. On the size track an
+opening and its closing are at most three chain edges apart. The intertrack arcs near a bin
+boundary add only constantly many events, since the satisfying order advances both tracks
+bin by bin. On the item side, only $g$ and the current item can have an executed vertex incident
+with a future one after the arcs into $f$ are removed. The chain and its opening-to-closing arc
+contribute at most two such vertices.
+
+For a path decomposition on every instance, assign the items to the windows in any order
+and execute them one at a time. Execute the name stages in their prescribed windows, put all
+the size probes of an item consecutively anywhere after its name probes within its window,
+and advance the size track to the prescribed overlap at each bin boundary. This respects
+precedence whether the probes succeed or fail. The same cut bound holds after deleting the
+arcs into $f$, since it used only serial execution of the items and alignment of the two tracks
+by bins. At each step take the event about to be executed and every earlier event with a neighbor
+still to execute in the graph with those arcs deleted. These bags give a path decomposition of
+that graph. Adding $f$ to every bag restores all the deleted arcs.
+\end{proof}
+
+\section{Replacing a probe by an entire schedule}
+% lax begin Lax833301.Expansion
+Fix a depth $d\ge1$. The coordinates to be counted are the words $\lambda\in R^d$.
+Make a root copy of the template with prefix the empty word. A copy with prefix $\sigma$
+of length less than $d$ gives each of its blockers of type $r$ the coordinate set
+\[
+  \Lambda(\sigma r)=\{\lambda\in R^d:\sigma r\text{ is a prefix of }\lambda\}.
+\]
+Replace each of its probes of type $r$ by a separate copy with prefix $\sigma r$. When
+$|\sigma r|=d$, the replacement is just an interval with two events, using the single
+coordinate $\sigma r$. In all replacements redirect original incoming arcs to the entry and
+outgoing arcs from the exit. For the final two-event interval its opening and closing serve
+as entry and exit. All original blockers and these final intervals are called intervals of
+the expanded schedule. All events in each replacement are between its entry and exit,
+inclusive. For a coordinate $\lambda$, its load at a time between events is the number of
+active intervals using $\lambda$.
+% lax end
+
+\begin{lemma}\label{lem:load}
+% lax begin Lax833301.SerialOrder
+For a positive instance, the expanded schedule has an order with load at most $11$
+on every coordinate, and with at most $11d+1$ active intervals in total.
+% lax end
+% lax begin Lax833301.Amplification
+For a negative instance, every order has load at least $d+1$ on some coordinate at some time.
+% lax end
+\end{lemma}
+\begin{proof}
+% lax begin Lax833301Proofs.SerialOrder.bounds
+For the upper bound run the order from Lemma~\ref{lem:template} in each copy.
+At a probe of type $r$, pause the current copy and run the whole replacement before resuming.
+At most $d$ template copies are under execution, one inside the next. Fix $\lambda$.
+In every paused copy whose chosen child is on the prefix path to $\lambda$, there is no
+active blocker of the child's type, because that probe succeeds. At the first departure
+from this prefix path, only the blockers of the current copy can contribute, and all
+descendants of the chosen child use other coordinates. If there is no departure, the
+innermost running copy contributes at most $11$, or the final interval contributes $1$.
+The total number follows by summing over the copies under execution.
+% lax end
+
+% lax begin Lax833301Proofs.Amplification.peak
+For the lower bound we argue by induction starting with a final interval, which has load
+$1$ throughout its interior on its sole coordinate. In a template copy suppose every child
+attains load at least $q$ somewhere on one of its own coordinates. In each child choose
+such an interior time for its parent probe. These times may be chosen pairwise distinct and
+away from the finitely many event times, since the load is constant on open gaps. They
+give a valid order of the parent template together with its original endpoint and neutral
+events. Indeed, an arc entering a child goes to its entry, and an arc leaving a child goes
+from its exit. Since the instance is negative, some probe of type $r$ fails in this order.
+At its chosen time there is an active parent blocker of type $r$, which uses every coordinate
+of that child. On the child's chosen coordinate the load is at least $q+1$. This proves the
+claim after $d$ levels, even if the given order interleaves many different copies.
+% lax end
+\end{proof}
+
+% lax begin Lax833301.SkeletonOutput
+We record two bounds for the expanded construction. For fixed $d$ its size is polynomial
+in the input size and its skeleton has pathwidth bounded in terms of $d$. Indeed, in a
+decomposition of a host copy, replace each probe by both terminals of its replacement throughout
+the bags containing it. At any one such bag insert a decomposition of the replacement while
+retaining the host bag in every inserted bag. This covers the external arcs as well as the
+internal ones and preserves the interval of bags containing each vertex. A host of bag size
+$b_0$ thus adds at most $2b_0$ to the maximum child bag size. Apply the construction
+inductively using Lemma~\ref{lem:template}.
+% lax end
+
+We also need a bound on the executed side of the particular positive order in
+Lemma~\ref{lem:load}. Delete every arc entering one of the local events $f$. There is a
+constant $u_d$ such that at every cut at most $u_d$ executed events have a neighbor in
+the future in this graph. To see this, project the cut to each of the at most $d$ copies
+currently under execution. Completed replacements can have a future outneighbor only
+at their exit, and an arc to a replacement yet to start lands at its entry. In a running
+host, the possible executed endpoints of such external arcs are therefore among the
+constantly many frontier events of its base schedule from Lemma~\ref{lem:template},
+with the two terminals of the currently executing replacement allowed in addition. Inside
+that replacement apply the same argument. A final interval contributes at most two events.
+Summing over the running copies gives the bound. At any cut at most $d$ future events $f$
+have an already executed predecessor, since such a copy has started and has yet to finish.

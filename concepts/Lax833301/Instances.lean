@@ -29,12 +29,15 @@ structure Input where
 
 def Input.Bounded (J : Input) (p : ℕ) : Prop := ∀ i, (J.path.bag i).card ≤ p + 1
 
-noncomputable def Input.bits (J : Input) : Word := by
+noncomputable def encode {n : ℕ} (G : SimpleGraph (Fin n)) (m : ℕ)
+    (bags : Fin m → Finset (Fin n)) : Word := by
   classical
-  exact Lax429075.Encoding.encodeNat J.n ++
-    (List.ofFn fun i => List.ofFn fun j => decide (J.graph.Adj i j)).flatten ++
-    Lax429075.Encoding.encodeNat J.path.length ++
-    (List.ofFn fun i => List.ofFn fun v : Fin J.n => decide (v ∈ J.path.bag i)).flatten
+  exact Lax429075.Encoding.encodeNat n ++
+    (List.ofFn fun i => List.ofFn fun j => decide (G.Adj i j)).flatten ++
+    Lax429075.Encoding.encodeNat m ++
+    (List.ofFn fun i => List.ofFn fun v : Fin n => decide (v ∈ bags i)).flatten
+
+noncomputable def Input.bits (J : Input) : Word := encode J.graph J.path.length J.path.bag
 
 def GapHard (c : ℝ) (k p : ℕ) : Prop :=
   ∀ A : Language, A ∈ NP → ∃ f : Word → Word, Poly f ∧

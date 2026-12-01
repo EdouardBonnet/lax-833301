@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage[margin=26mm]{geometry}
+\usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Constant-factor hardness for twin-width at bounded pathwidth}}
@@ -24,8 +24,10 @@ For every real $c\ge1$, there are integers $k,p$ for which it is NP-hard to dist
 on graphs supplied with a path decomposition of width at most $p$.
 \end{theorem}
 % lax end
+% lax begin Lax833301Proofs.Approximation.fixed_factor
 In particular, for each proposed constant ratio there is a bounded-pathwidth class on which
 achieving that ratio in polynomial time implies $\mathrm P=\mathrm{NP}$.
+% lax end
 The dependence of $p$ on $c$ is necessary. In the forget order of a width-$p$ path
 decomposition, contract the forgotten vertices into one part. At each cut, every remaining
 vertex adjacent to that part was present when the last vertex was forgotten, so there are
@@ -40,6 +42,8 @@ Their factor $2$ guarantee is for \emph{oriented} twin-width
 \cite[Theorem 19]{gr}. For vertex integrity $v$, their second algorithm finds an
 optimal contraction sequence in time $g(v)n$, for a computable $g$.
 
+% lax begin Lax183560.Pathwidth
+% lax begin Lax183560.TreeDepth
 For every nonempty graph,
 \[
                   \pw(G)+1\le\td(G)\le\vi(G).
@@ -47,11 +51,16 @@ For every nonempty graph,
 Indeed, a depth-first traversal of an elimination forest gives a path decomposition
 whose bags are root-to-vertex paths. If deleting $S$ leaves components of order at
 most $r$, put $S$ on a chain and attach each component as its own chain below it.
-The resulting forest has height at most $|S|+r$. Paths have pathwidth $1$ and
-unbounded treedepth: a path in the closure of a forest of height $h$ has at most
+The resulting forest has height at most $|S|+r$.
+% lax end
+% lax end
+Paths have pathwidth $1$ and
+unbounded treedepth. A path in the closure of a forest of height $h$ has at most
 $2^h-1$ vertices, by splitting at the root. Thus both running-time parameters can
 grow without bound even at pathwidth $1$. Theorem~\ref{thm:hard} rules out a
 uniform constant ratio on the bounded-pathwidth classes unless $\mathrm P=\mathrm{NP}$.
+The archive entries \href{https://laxarchive.org/lax-183560/}{\emph{Five Graph Width Parameters}} and
+\href{https://laxarchive.org/lax-560391/}{\emph{Ten Graph Parameters}} give the corresponding definitions.
 
 The reduction has two steps. In a precedence-constrained schedule a point event tests
 whether a specified type of interval is absent. Replacing each test by a copy of the
