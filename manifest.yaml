@@ -1,0 +1,30 @@
+specVersion: "1"
+id: lax-833301
+leanVersion: "v4.33.0"
+mathlibVersion: "db584cd6d46c92f209a44c0f1c829460d327499d"
+title: "Constant-factor hardness for twin-width at bounded pathwidth"
+authors: []
+bibEntries:
+  - |
+    @book{GareyJohnson1979,
+      author = {Michael R. Garey and David S. Johnson},
+      title = {Computers and Intractability: A Guide to the Theory of NP-Completeness},
+      publisher = {W. H. Freeman},
+      year = {1979},
+      note = {Problem SP15, 3-Partition}
+    }
+  - |
+    @inproceedings{GanianRocton2026,
+      author = {Robert Ganian and Mathis Rocton},
+      title = {Computing Twin-Width via Treedepth and Vertex Integrity},
+      booktitle = {43rd International Symposium on Theoretical Aspects of Computer Science},
+      series = {LIPIcs},
+      volume = {364},
+      pages = {42:1--42:20},
+      year = {2026},
+      doi = {10.4230/LIPIcs.STACS.2026.42}
+    }
+paper:
+  folder: paper
+  main: main.tex
+  engine: pdflatex
