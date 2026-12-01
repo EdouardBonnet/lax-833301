@@ -91,6 +91,7 @@ path decomposition of absolute constant width on every instance.
 \end{lemma}
 % lax end
 \begin{proof}
+% lax begin Lax833301Proofs.BaseSoundness.unpack
 In a successful schedule each item is wholly in one window, since it blocks every boundary
 probe in its interior. Each of its name probes has to occur in a stage. Consecutive name
 probes use different parities. Thus each of the $h$ stages accommodates at most one probe
@@ -102,6 +103,7 @@ In window order the size words of the items concatenate to an alternating word o
 $2mb$. Two of its letters cannot lie in the same slot, as a slot offers only one type and all
 intervening letters would be in that same slot. Hence all slots are used, one letter each.
 The three windows in each bin therefore hold three items of total size $b$.
+% lax end
 
 Conversely, order the items by the triples of a partition. In each window open its item,
 advance the name stages choosing the bits of this item, then process its size word in successive

@@ -1,9 +1,17 @@
 import Lax833301Proofs.Amplification
 import Lax833301Proofs.Approximation
+import Lax833301Proofs.BaseSoundness
+import Lax833301Proofs.Compression
 import Lax833301Proofs.Constants
+import Lax833301Proofs.FiberObservation
 import Lax833301Proofs.GraphOutput
 import Lax833301Proofs.Hardness
+import Lax833301Proofs.Partitions
 import Lax833301Proofs.PathBags
 import Lax833301Proofs.Reading
 import Lax833301Proofs.RedCounting
 import Lax833301Proofs.SerialOrder
+import Lax833301Proofs.TrackClocks
+import Lax833301Proofs.TrackNames
+import Lax833301Proofs.TrackSizes
+import Lax833301Proofs.TrackStructure

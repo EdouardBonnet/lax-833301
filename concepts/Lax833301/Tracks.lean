@@ -70,53 +70,51 @@ def test {I : Instance} : Probe I → Kind
     nameKind ⟨2*((u.val+1)%2)+bit, by cases h : i.val.testBit u.val <;> simp [bit,h] <;> omega⟩
   | .inr (.inr ⟨_,v⟩) => if v.val % 2 = 0 then 0 else 1
 
-abbrev Edges := List (Label × Label)
+def itemSize (I : Instance) (i : ℕ) : ℕ :=
+  if h : i < items I then I.size ⟨i,h⟩ else 0
 
-def chain (xs : List Label) : Edges := xs.zip xs.tail
+/-- The first size blocker of the next bin opens before the common boundary;
+the last size blocker of the preceding bin closes after it. -/
+def binBoundary (I : Instance) (j k : ℕ) : Prop :=
+  0 < j ∧ j < items I ∧ j % 3 = 0 ∧ k = 2*(j/3)*I.b
 
-def itemArcs (I : Instance) (i : Fin (items I)) : Edges :=
-  let bits := (List.range (nameLength I)).map (Label.bit i)
-  let letters := (List.range (2*I.size i)).map (Label.letter i)
-  [(Label.gate, .item i false), (.item i true, .collector), (.item i false, .item i true)] ++
-    chain ([.item i false] ++ bits ++ letters ++ [.item i true])
+def crossed (I : Instance) (u r : ℕ) : ℕ :=
+  if r/2 = (u % nameLength I + 1) % 2 then r ^^^ 1 else r
 
-def stageArcs (I : Instance) (u : ℕ) : Edges :=
-  let h := nameLength I
-  let parity := (u % h + 1) % 2
-  let replacements := (List.range 4).flatMap fun r =>
-    let newOpen := Label.name (u+1) r false
-    let oldClose := Label.name u r true
-    let other := if r/2 = parity then r ^^^ 1 else r
-    [(Label.stage u false, newOpen), (.stage u false, oldClose),
-     (newOpen, .stage u true), (oldClose, .stage u true),
-     (newOpen, .name u other true)]
-  let nextStage := if (u+1) % h = 0 then
-    [(.stage u true, .boundary ((u+1)/h))] ++
-      (if u+1 < stages I then [(.boundary ((u+1)/h), .stage (u+1) false)] else [])
-    else [(.stage u true, .stage (u+1) false)]
-  replacements ++ nextStage
-
-def arcs (I : Instance) : Edges :=
-  let m := I.m
-  let b := I.b
-  let n := slots I
-  let last := stages I
-  let frame : Edges := [(.boundary 0, .gate), (.collector, .boundary (items I)),
-    (.boundary 0,.stage 0 false), (.entry,.slot 0 false), (.slot 0 false,.boundary 0),
-    (.boundary (items I), .slot (n-1) true), (.slot (n-1) true, .exit)]
-  let nameEnds := (List.range 4).flatMap fun r =>
-    [(Label.entry, .name 0 r false), (.name 0 r false,.boundary 0),
-     (.boundary (items I), .name last r true), (.name last r true,.exit)]
-  let nameIntervals := (List.range (last+1)).flatMap fun u =>
-    (List.range 4).map fun r => (Label.name u r false, Label.name u r true)
-  let sizeTrack := [Label.slot 0 false] ++ ((List.range (n-1)).flatMap fun v =>
-    [Label.slot (v+1) false, .slot v true]) ++ [.slot (n-1) true]
-  let binArcs := (List.range (m-1)).flatMap fun j =>
-    let k := 2*(j+1)*b
-    [(Label.slot k false,.boundary (3*(j+1))), (.boundary (3*(j+1)),.slot (k-1) true)]
-  frame ++ nameEnds ++ nameIntervals ++ (List.finRange (items I)).flatMap (itemArcs I) ++
-    (List.range last).flatMap (stageArcs I) ++ chain sizeTrack ++
-    (List.range n).map (fun v => (Label.slot v false, Label.slot v true)) ++ binArcs
+/-- Consecutive track events and the additional precedence arcs, tested on
+labels of actual events. Indices in labels start at zero. -/
+def precedes (I : Instance) : Label → Label → Prop
+  | .entry, .slot v false => v = 0
+  | .entry, .name u _ false => u = 0
+  | .gate, .item _ false => True
+  | .item _ true, .collector => True
+  | .collector, .boundary j => j = items I
+  | .boundary j, .gate => j = 0
+  | .item i false, .item k true => i = k
+  | .item i false, .bit k u => i = k ∧ u = 0
+  | .bit i u, .bit k v => i = k ∧ v = u+1
+  | .bit i u, .letter k v => i = k ∧ u+1 = nameLength I ∧ v = 0
+  | .letter i v, .letter k w => i = k ∧ w = v+1
+  | .letter i v, .item k true => i = k ∧ v+1 = 2*itemSize I i
+  | .name u _ false, .boundary j => u = 0 ∧ j = 0
+  | .boundary j, .name u _ true => j = items I ∧ u = stages I
+  | .name u _ true, .exit => u = stages I
+  | .name u r false, .name v s true =>
+    (u = v ∧ r = s) ∨ (u = v+1 ∧ s = crossed I v r)
+  | .stage u false, .name v _ c => v = if c then u else u+1
+  | .name v _ c, .stage u true => v = if c then u else u+1
+  | .stage u true, .stage v false => v = u+1 ∧ v % nameLength I ≠ 0
+  | .boundary j, .stage u false => u = j * nameLength I
+  | .stage u true, .boundary j => u+1 = j * nameLength I
+  | .slot v false, .boundary j => (v = 0 ∧ j = 0) ∨ binBoundary I j v
+  | .boundary j, .slot v true =>
+    (j = items I ∧ v+1 = slots I) ∨ binBoundary I j (v+1)
+  | .slot v true, .exit => v+1 = slots I
+  | .slot v false, .slot w false => v = 0 ∧ w = 1
+  | .slot v false, .slot w true => v = w ∨ v = w+1
+  | .slot v true, .slot w false => w = v+2
+  | .slot v true, .slot w true => w = v+1 ∧ w+1 = slots I
+  | _, _ => False
 
 noncomputable def template (I : Instance) : Template where
   Fixed := Fixed I
@@ -129,6 +127,6 @@ noncomputable def template (I : Instance) : Template where
   closing b := .inr (.inr (b,true))
   color := color
   test := test
-  arc u v := (Sum.elim fixedLabel probeLabel u, Sum.elim fixedLabel probeLabel v) ∈ arcs I
+  arc u v := precedes I (Sum.elim fixedLabel probeLabel u) (Sum.elim fixedLabel probeLabel v)
 
 end Lax833301.Tracks

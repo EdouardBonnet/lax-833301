@@ -12,13 +12,13 @@ part of the input on both sides of the promise.
 
 # Proof dependencies
 
-The deduction uses the classical hardness of unary 3-Partition, the two
-directions of the base scheduling reduction, the polynomial-time writer for
-the expanded skeleton and graph, the extraction of first-compression
-observations, and the construction of a contraction sequence in the
-positive case. These six statements are open in the proof network.
-The recursive load bounds, the red-neighbor count, the lift of skeleton bags,
-and the final choice of constants have separate proofs.
+Four statements are open in the proof network: the classical hardness of
+unary 3-Partition, the construction of a successful bounded-frontier
+schedule from a partition, the polynomial-time graph writer with its
+skeleton decomposition, and the positive-case contraction sequence.
+The converse scheduling reduction and the extraction of first-compression
+observations have proofs, as do the recursive load bounds, red-neighbor
+count, lift of skeleton bags, and final choice of constants.
 -/
 
 namespace Lax833301.GapHardness

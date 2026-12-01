@@ -68,7 +68,7 @@ $a_{\lambda,1},\ldots,a_{\lambda,t}$, counted with multiplicity, is at least
 \end{lemma}
 % lax end
 \begin{proof}
-% lax begin Lax833301.FiberObservation
+% lax begin Lax833301Proofs.FiberObservation.observe
 Just before $\tau(u)$, every fiber of $u$ meets more than $w+2$ parts. Two input words of
 $v$ differing at bit $j$ cannot occur in the same part, since the entire $j$th fiber of $u$
 distinguishes them. Thus every fiber of $v$ meets $2^t$ parts at that time. One contraction
@@ -94,12 +94,15 @@ group vertices with both values of bit $j$. It gives a red neighbor of the part 
 $a_{\lambda,j}$ provided the two parts are distinct.
 % lax end
 
+% lax begin Lax833301Proofs.FiberObservation.observe
 For distinctness, $z<\tau(e_I)<\tau(q_I)$, so each fiber of $q_I$ meets more than $w+2$
 parts. Different groups of $I$ are separated by a whole such fiber using a bit where their
 codes differ. A marker from $I$ and either a marker of a different interval or any vertex
 $a_{\lambda,j}$ are separated using a nonzero bit of its code, since the latter vertices are
 anticomplete to $V(q_I)$. Thus witnesses from different groups and different active intervals
-are distinct, and each is distinct from the part of the tested vertex. Summing over $j$ and
+are distinct, and each is distinct from the part of the tested vertex.
+% lax end
+Summing over $j$ and
 dividing by $t$ proves the bound.
 \end{proof}
 
