@@ -21,6 +21,12 @@ open Lax183560.PathDecomposition Lax434930.PolynomialTime
 noncomputable def preimageBag {V : Type} {n : ℕ} (e : Fin n ≃ V) (S : Finset V) : Finset (Fin n) := by
   classical exact Finset.univ.filter (fun v => e v ∈ S)
 
+/-- The same bounded-width layout works on positive and negative instances.
+For fixed depth its number of bags is polynomial in the input length. -/
+axiom bounded_bags (d : ℕ) :
+  ∃ h k : ℕ, ∀ I : Instance, ∃ D : PathDecomposition (skeleton (template I) d),
+    (∀ j, (D.bag j).card ≤ h) ∧ D.length ≤ (20 * (I.bits.length + 10))^k
+
 axiom encode_graph (d t : ℕ) (hd : 0 < d) (ht : 0 < t) :
   ∃ h : ℕ, ∃ F : Word → Word, Poly F ∧ ∀ I : Instance,
     ∃ D : PathDecomposition (skeleton (template I) d), (∀ j, (D.bag j).card ≤ h) ∧

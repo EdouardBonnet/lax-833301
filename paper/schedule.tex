@@ -191,13 +191,17 @@ claim after $d$ levels, even if the given order interleaves many different copie
 
 % lax begin Lax833301.SkeletonOutput
 We record two bounds for the expanded construction. For fixed $d$ its size is polynomial
-in the input size and its skeleton has pathwidth bounded in terms of $d$. Indeed, in a
-decomposition of a host copy, replace each probe by both terminals of its replacement throughout
+in the input size and its skeleton has pathwidth bounded in terms of $d$.
+% lax end
+% lax begin Lax833301Proofs.ExpandedBags.bounded_bags
+In a decomposition of a host copy, replace each probe by both terminals of its replacement throughout
 the bags containing it. At any one such bag insert a decomposition of the replacement while
 retaining the host bag in every inserted bag. This covers the external arcs as well as the
 internal ones and preserves the interval of bags containing each vertex. A host of bag size
-$b_0$ thus adds at most $2b_0$ to the maximum child bag size. Apply the construction
-inductively using Lemma~\ref{lem:template}.
+$b_0$ thus adds at most $2b_0$ to the maximum child bag size. At depth $0$ one bag
+contains both terminals. The base layout has polynomially many bags and probes in the unary
+input length. Reserving one child block per probe in each host bag therefore multiplies the
+number of bags by a polynomial at each of the $d$ levels.
 % lax end
 
 We also need a bound on the executed side of the particular positive order in

@@ -6,6 +6,7 @@ import Lax833301Proofs.BaseSoundness
 import Lax833301Proofs.Calendar
 import Lax833301Proofs.Compression
 import Lax833301Proofs.Constants
+import Lax833301Proofs.ExpandedBags
 import Lax833301Proofs.FiberObservation
 import Lax833301Proofs.Frontier
 import Lax833301Proofs.GraphOutput

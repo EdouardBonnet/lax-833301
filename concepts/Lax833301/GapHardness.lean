@@ -14,11 +14,11 @@ part of the input on both sides of the promise.
 
 The formal deduction uses three statements whose proofs are still open in
 the archive. These are the hardness of unary 3-Partition, the
-polynomial-time graph writer with its bounded skeleton decomposition, and
+polynomial-time graph writer, and
 the positive-case contraction sequence. Both directions of the base
 scheduling reduction, the recursive load bounds, the extraction and
-counting of red neighbors, the lift of skeleton bags, and the final choice
-of constants have separate proofs.
+counting of red neighbors, the bounded skeleton decomposition on all inputs,
+the lift of its bags, and the final choice of constants have separate proofs.
 -/
 
 namespace Lax833301.GapHardness
