@@ -5,7 +5,7 @@ import Lax833301Proofs.PackingReductions.Sets.Matching3D
 import Lax833301Proofs.PackingReductions.Logic.Sat
 
 /- Adapted from Dominik Peters, HardnessReductionsLean, revision 786ea48.
-   The MIT license and copyright notice appear in the repository LICENSE. -/
+   The full license notice appears in PackingReductions/Core.lean. -/
 
 set_option autoImplicit true
 

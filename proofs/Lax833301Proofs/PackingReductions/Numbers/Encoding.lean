@@ -6,7 +6,7 @@ import Lax833301Proofs.PackingReductions.Numbers.Partition3
 import Lax833301Proofs.PackingReductions.Numbers.Unary.Code
 
 /- Adapted from Dominik Peters, HardnessReductionsLean, revision 786ea48.
-   The MIT license and copyright notice appear in the repository LICENSE. -/
+   The full license notice appears in PackingReductions/Core.lean. -/
 
 set_option autoImplicit true
 

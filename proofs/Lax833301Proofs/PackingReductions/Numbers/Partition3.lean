@@ -2,7 +2,7 @@ import Lax833301Proofs.PackingReductions.Core
 import Lax833301Proofs.PackingReductions.Numbers.Defs
 
 /- Adapted from Dominik Peters, HardnessReductionsLean, revision 786ea48.
-   The MIT license and copyright notice appear in the repository LICENSE. -/
+   The full license notice appears in PackingReductions/Core.lean. -/
 
 set_option autoImplicit true
 

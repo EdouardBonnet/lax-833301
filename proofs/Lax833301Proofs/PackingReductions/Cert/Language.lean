@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 import Lax833301Proofs.PackingReductions.Core
 
 /- Adapted from Dominik Peters, HardnessReductionsLean, revision 786ea48.
-   The MIT license and copyright notice appear in the repository LICENSE. -/
+   The full license notice appears in PackingReductions/Core.lean. -/
 
 set_option autoImplicit true
 
