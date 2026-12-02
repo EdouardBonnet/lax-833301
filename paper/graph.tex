@@ -132,67 +132,59 @@ positive instance gives a graph of twin-width at most $11s+A_dt$.
 \end{lemma}
 % lax end
 \begin{proof}
-Use the recursive order in Lemma~\ref{lem:load}. Keep all $a_{\lambda,j}$ singleton until
-the end. At an ordinary event $v$ contract each fiber of $V(v)$ to one part. In each fiber
-successively add singletons to a single accumulating part. At an opening first contract
-each $W_{I,k}$ in this same fashion to one part, then process $V(o_I)$. Keep the $s$
-group parts distinct for the duration of $I$. Immediately after processing $V(e_I)$ process
-$V(q_I)$, then merge the $s$ group parts into a single part. These operations can all be
-completed before the next scheduled event. Call the group parts live from their construction
-until they are merged and put away at closing.
+% lax begin Lax833301Proofs.ContractionBounds.contract
+Use the recursive order from Lemma~\ref{lem:load}. At the time of an opening $o_I$,
+process the markers of $I$ before $V(o_I)$. At the time of a closing $e_I$, process
+$V(e_I)$ before $V(q_I)$. Process the vertices of each set one at a time, keeping the
+$a_{\lambda,j}$ singleton. At a cut during event time $z$, call $I$ live when its
+opening time is at most $z$ and its closing time is at least $z$. If an interval closes
+at $z$, all these intervals were active just before $z$, since no interval opens at the
+same time. Otherwise they are active just after $z$. Thus at most $11$ live intervals
+use any coordinate, and at most $11d+1$ are live in total.
 
-Here are the details for storing the completed parts. Keep a completed event in its $t$ fiber
-parts while it has an unprocessed ordinary outneighbor other than a local $f$. Also keep
-$V(o_I)$, and $V(q_I)$ when processed, until the groups of $I$ are put away. All remaining
-completed parts can be collected as follows.
-\begin{itemize}
-\item Use one part for vertices anticomplete to every unprocessed event and every live or
-future group. A merged marker set can enter it immediately after processing $q_I$ and
-merging the groups. Its remaining neighbors are in completed events and among the
-designated singleton vertices.
-\item For each unprocessed $f$ with a processed predecessor use at most $t$ additional
-parts. The only vertices eligible for storage that have neighbors in an unprocessed event
-are in the fiber parts of the item closings that point to this particular $f$. Collect those
-of index $j$ in one part. On $V(f)$ they all have the same row, namely the input bit $j$,
-and they are anticomplete to every other unprocessed event and every live or future
-marker group. After the whole of $V(f)$ has been processed, these additional parts can
-enter the first part.
-\end{itemize}
-A part here is made on first use and enlarged by ordinary binary merges. When retiring $I$,
-put away the merged marker set before releasing its opening and auxiliary event for storage.
-When processing $f$, keep its additional parts separate through the whole processing of its
-fibers.
+Define a partition at each cut. Each untouched vertex is a singleton, as is each
+$a_{\lambda,j}$. Keep the processed markers of a live interval in one part per group
+and collect all retired markers in one part. For an ordinary vertex $(u,j,x)$ that has
+been processed, record $j$, the set of outneighbors of $u$ at times at least $z$, and
+the live interval $I$ if $u=o_I$ or $u=q_I$. Put vertices with the same records in one
+part. As the cut advances, the set of future outneighbors can only shrink, and the
+interval entry disappears at retirement. Hence each successive partition coarsens its
+predecessor. Realize each change by merging pairs of parts contained in the same new part.
 
-The positive-order cut bound in Section~2 leaves at most $u_d$ completed events awaiting an
-ordinary outneighbor other than an $f$ in the original expanded graph. Adding $q_I$
-immediately after $e_I$ costs at most one further waiting event. Holding the events attached
-to live marker groups costs at most $2(11d+1)$ further events. At most $d$ collections for
-future events $f$ are required. Thus all the designated vertices, storage parts, held event
-parts and the accumulating parts of the current event together number at most $A_dt$ for a
-constant depending only on $d$. During a change of cut one may keep the held parts from the
-preceding cut until the new event is complete. Enlarging $A_d$ absorbs this allowance.
+To count the ordinary records, let $B$ bound the frontier in the base order after
+deleting arcs into $f$. In the expanded order, arcs from processed to future events
+are covered by at most $2+dB$ source events and $2d$ target events. Indeed, in each
+running copy the base frontier covers the sources of its external arcs, except for
+arcs ending at its collector or at the entry of the replacement currently under
+execution. These two targets suffice. Only that replacement can contain an internal
+arc across the cut, so induction on its depth gives the bounds. For the records at time
+$z$ add to the target set the event at $z$ and its private auxiliary event if present.
+This also covers the arc $e_I\to q_I$. A source outside the cover has its future
+outneighbors entirely among these at most $2d+2$ targets. There are therefore at most
+$2+dB+2^{2d+2}$ possible sets of future outneighbors. Allowing for all interval
+entries, fiber indices, designated vertices, the retired marker part, and the single
+vertex about to be processed gives a bound of $A_dt$ parts, where one may take
+\[
+ A_d=7^d+(2+dB+2^{2d+2})(11d+2)+2.
+\]
 
-The many remaining unmerged singletons contribute no red neighbors. An untouched event
-vertex sees any processed predecessor fiber uniformly, as its adjacency is determined by one
-fixed bit of its own word. The storage parts are also uniform on each untouched vertex,
-including those of a future $f$. Future successors are untouched by the event order. During
-the folding of a fiber, its remaining singletons satisfy the same assertions and are anticomplete
-to the accumulating part of their own event. For markers at the current opening, each entire
-group is uniform on each individual vertex of $V(o_I)$ and $V(q_I)$, and both these events
-are untouched while its groups are being formed. Groups of earlier active intervals have no
-other event neighbors. Aggregation across different groups of one interval waits until both
-attached events have been fully processed. These observations also apply to the singletons left
-during a group fold.
+It remains to count red neighbors during a binary merge. A vertex still untouched at
+the new cut sees each new part uniformly. For an ordinary vertex this follows from
+the recorded outneighbors and the input bit for the recorded fiber index. For a marker
+it follows from processing its group before either attached event. Within each live
+group the adjacency to any individual ordinary vertex is constant, and retired
+markers have no untouched ordinary neighbor. Uniformity is preserved on every subset
+of a new part.
 
-It remains to count red neighbors among the live group parts. A designated vertex
-$a_{\lambda,j}$ has at most $s$ red neighbors among the group parts of each interval using
-$\lambda$, and none among the other live groups. At opening charge the operation to the cut
-just after the opening, and at closing to the cut just before the closing. The coordinate load
-is at most $11$. An event part can see live markers only for its own interval, if it belongs
-to an opening or its private auxiliary event. Storage parts and all marker parts are anticomplete
-to the live markers. Hence every red degree is at most $11s+A_dt$. After the last event only
-storage parts and the designated vertices need remain, and their total is at most $A_dt$,
-allowing the sequence to finish.
+Each old part lies in exactly one intermediate part. Charge a red neighbor to an old
+part in it, using an adjacent pair to witness the charge. The parts counted by $A_dt$
+can pay for at most $A_dt$ neighbors. For a designated vertex, any further charge must
+use an old live group on its coordinate, giving at most $11t^2$ charges. For an ordinary
+part, a neighboring old live group belongs either to the interval in its new record or
+to the one interval retiring during this change. Marker parts have no marker neighbors.
+This bounds every red degree by $11t^2+A_dt$. After all intervals retire, the remaining
+parts number at most $A_dt$ and can be merged in any order.
+% lax end
 \end{proof}
 
 \section{Choice of constants}

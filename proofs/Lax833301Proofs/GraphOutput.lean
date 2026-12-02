@@ -8,7 +8,7 @@ open Lax833301 Lax833301.Schedules Lax833301.Expansion Lax833301.Realization
 open Lax833301.ThreePartition Lax833301.Tracks Lax833301.Instances Lax833301.PathBags
 open Lax833301.SkeletonOutput Lax833301.GraphOutput Lax434930.PolynomialTime Lax183560.PathDecomposition
 
-private theorem distinct_endpoints (I : Instance) (d : ℕ) :
+theorem distinct_endpoints (I : Instance) (d : ℕ) :
     Function.Injective (fun p : Interval (template I) d × Bool => endpoint (template I) d p.1 p.2) := by
   induction d with
   | zero =>

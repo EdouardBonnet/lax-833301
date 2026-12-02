@@ -1,7 +1,7 @@
 import Mathlib.Logic.Basic
 
 /- Adapted from Dominik Peters, HardnessReductionsLean, revision 786ea48.
-   
+
 MIT License
 
 Copyright (c) 2026 Dominik Peters
@@ -23,7 +23,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
- -/
+-/
 
 set_option autoImplicit true
 

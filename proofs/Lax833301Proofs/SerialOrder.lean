@@ -12,11 +12,11 @@ private theorem digit_lt (T : Template) (time : T.Event → ℕ) (e : T.Event) :
   unfold radix
   omega
 
-private theorem len_pos (T : Template) (time : T.Event → ℕ) (d : ℕ) : 0 < length T time d := by
+theorem len_pos (T : Template) (time : T.Event → ℕ) (d : ℕ) : 0 < length T time d := by
   unfold length radix
   positivity
 
-private theorem in_block (T : Template) (time : T.Event → ℕ) (d a : ℕ) (v : Event T d) :
+theorem in_block (T : Template) (time : T.Event → ℕ) (d a : ℕ) (v : Event T d) :
     a ≤ run T time d a v ∧ run T time d a v < a + length T time d := by
   induction d generalizing a with
   | zero =>

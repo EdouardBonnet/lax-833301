@@ -131,10 +131,10 @@ private lemma distinct_anchor (ht : 0 < t) (codes : t^2 < 2^t) (i : Interval T d
   have h := separated S same (fiber (.inr i) l) (fun a => by simp [adj_aux,hl,anchor_aux])
   have := before_time S ht hz l; omega
 
-private def active (T : Template) (d : ℕ) (f : Clock T d) (z : ℕ) (q : Coord d) (i : Interval T d) :=
+def active (T : Template) (d : ℕ) (f : Clock T d) (z : ℕ) (q : Coord d) (i : Interval T d) :=
   f (endpoint T d i false) ≤ z ∧ z < f (endpoint T d i true) ∧ uses T d i q
 
-private theorem load_sum (T : Template) (d : ℕ) (f : Clock T d) (z : ℕ) (q : Coord d) :
+theorem load_sum (T : Template) (d : ℕ) (f : Clock T d) (z : ℕ) (q : Coord d) :
     load T d f z q = ∑ i, if active T d f z q i then 1 else 0 := by
   induction d with
   | zero => simp [load, active, endpoint, uses]; rfl

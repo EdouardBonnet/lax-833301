@@ -7,6 +7,8 @@ import Lax833301Proofs.BaseSoundness
 import Lax833301Proofs.Calendar
 import Lax833301Proofs.Compression
 import Lax833301Proofs.Constants
+import Lax833301Proofs.ContractionBounds
+import Lax833301Proofs.CutSequence
 import Lax833301Proofs.Enumeration
 import Lax833301Proofs.ExpandedBags
 import Lax833301Proofs.FiberObservation
@@ -50,9 +52,15 @@ import Lax833301Proofs.Placement
 import Lax833301Proofs.Reading
 import Lax833301Proofs.RedCounting
 import Lax833301Proofs.ScheduleQueries
+import Lax833301Proofs.SerialCuts
 import Lax833301Proofs.SerialOrder
+import Lax833301Proofs.SerialWindows
 import Lax833301Proofs.SkeletonLayout
 import Lax833301Proofs.SkeletonOutput
+import Lax833301Proofs.SweepAdjacency
+import Lax833301Proofs.SweepCounts
+import Lax833301Proofs.SweepOrder
+import Lax833301Proofs.SweepWidth
 import Lax833301Proofs.TableScan
 import Lax833301Proofs.ThreePartition
 import Lax833301Proofs.TrackClocks

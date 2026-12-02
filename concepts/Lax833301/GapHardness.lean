@@ -10,13 +10,6 @@ is NP-hard to distinguish graphs of twin-width at most $k$ from graphs of
 twin-width greater than $ck$. A path decomposition of width at most $p$ is
 part of the input on both sides of the promise.
 
-# Proof dependencies
-
-The positive-case contraction bound remains open in the formal deduction.
-Unary 3-Partition hardness, both directions of the base scheduling reduction,
-the recursive load bounds, the extraction and counting of red neighbors,
-the polynomial-time construction of the graph and its path decomposition on
-all inputs, and the final choice of constants have separate proofs.
 -/
 
 namespace Lax833301.GapHardness
