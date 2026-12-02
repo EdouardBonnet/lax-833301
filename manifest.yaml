@@ -24,6 +24,13 @@ bibEntries:
       year = {2026},
       doi = {10.4230/LIPIcs.STACS.2026.42}
     }
+  - |
+    @misc{Peters2026,
+      author = {Dominik Peters},
+      title = {Hardness Reductions in Lean},
+      year = {2026},
+      url = {https://github.com/DominikPeters/HardnessReductionsLean/tree/786ea48cdea8513c00d935d4058bdde039af2dff}
+    }
 paper:
   folder: paper
   main: main.tex

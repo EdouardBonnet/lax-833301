@@ -15,6 +15,12 @@ undirected graph, using only the specified arcs, as the skeleton.
 We reduce from unary 3-Partition~\cite{gj}. The $3m$ positive integers $a_i$ satisfy
 $b/4<a_i<b/2$ and $\sum_i a_i=mb$. We ask for $m$ triples of sum $b$.
 % lax end
+% lax begin Lax833301Proofs.ThreePartition.hardness
+The formal proof starts with Cook--Levin and uses Peters' reductions from SAT through
+3-dimensional matching and unary 4-Partition~\cite{peters}. We compile their list
+operations to polynomial-time bit-string machines. On every input the resulting
+3-Partition instance satisfies the displayed bounds and total.
+% lax end
 Put $h=\lceil\log_2(3m)\rceil$, and give the items distinct binary names of length $h$.
 Our types are
 \[

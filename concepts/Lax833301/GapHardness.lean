@@ -12,8 +12,8 @@ part of the input on both sides of the promise.
 
 # Proof dependencies
 
-The hardness of unary 3-Partition and the positive-case contraction
-sequence remain open in the formal deduction. Both directions of the base scheduling reduction,
+The positive-case contraction bound remains open in the formal deduction.
+Unary 3-Partition hardness, both directions of the base scheduling reduction,
 the recursive load bounds, the extraction and counting of red neighbors,
 the polynomial-time construction of the graph and its path decomposition on
 all inputs, and the final choice of constants have separate proofs.
