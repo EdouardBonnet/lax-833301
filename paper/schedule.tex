@@ -105,6 +105,7 @@ intervening letters would be in that same slot. Hence all slots are used, one le
 The three windows in each bin therefore hold three items of total size $b$.
 % lax end
 
+% lax begin Lax833301Proofs.BaseCompleteness.pack
 Conversely, order the items by the triples of a partition. In each window open its item,
 advance the name stages choosing the bits of this item, then process its size word in successive
 slots and close the item. Between words the size track can wait. At the end of a bin, put
@@ -120,6 +121,7 @@ boundary add only constantly many events, since the satisfying order advances bo
 bin by bin. On the item side, only $g$ and the current item can have an executed vertex incident
 with a future one after the arcs into $f$ are removed. The chain and its opening-to-closing arc
 contribute at most two such vertices.
+% lax end
 
 For a path decomposition on every instance, assign the items to the windows in any order
 and execute them one at a time. Execute the name stages in their prescribed windows, put all
