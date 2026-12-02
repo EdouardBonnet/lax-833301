@@ -12,13 +12,11 @@ part of the input on both sides of the promise.
 
 # Proof dependencies
 
-The formal deduction uses three statements whose proofs are still open in
-the archive. These are the hardness of unary 3-Partition, the
-polynomial-time graph writer, and
-the positive-case contraction sequence. Both directions of the base
-scheduling reduction, the recursive load bounds, the extraction and
-counting of red neighbors, the bounded skeleton decomposition on all inputs,
-the lift of its bags, and the final choice of constants have separate proofs.
+The hardness of unary 3-Partition and the positive-case contraction
+sequence remain open in the formal deduction. Both directions of the base scheduling reduction,
+the recursive load bounds, the extraction and counting of red neighbors,
+the polynomial-time construction of the graph and its path decomposition on
+all inputs, and the final choice of constants have separate proofs.
 -/
 
 namespace Lax833301.GapHardness

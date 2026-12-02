@@ -49,6 +49,15 @@ in terms of $d,t$ and the decomposition is part of the reduction.
 % lax end
 % lax end
 
+% lax begin Lax833301Proofs.SkeletonOutput.encode_graph
+To write the reduction, enumerate the vertices once in a fixed order. For each pair, the
+construction above determines its adjacency by inspecting its two labels through at most
+$d$ levels. For each bag and vertex, test membership using the first and last bag of the
+corresponding event, or of the two endpoints for an interval gadget. These tests use
+polynomial-time arithmetic on the unary input. Listing their answers in row order gives
+the adjacency and bag incidence matrices, including on negative instances.
+% lax end
+
 \subsection{Reading a schedule from an arbitrary contraction sequence}
 Let $w$ be an integer with $2^t>w+3$. In a sequence of width at most $w$, denote by
 $\tau(v)$ the first partition index at which some fiber of $V(v)$ meets at most $w+2$

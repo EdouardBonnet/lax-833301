@@ -49,5 +49,11 @@ git = "https://github.com/EdouardBonnet/classical-complexity"
 rev = "0c0840319318215fd7b36a9a822b81ce55cf6941"
 subDir = "proofs"
 
+[[require]]
+name = "Lax323828Proofs"
+git = "https://github.com/EdouardBonnet/lax-253009"
+rev = "6902a04ba0c6ba68d1c390a410b2dbc5165cdfdb"
+subDir = "proofs"
+
 [[lean_lib]]
 name = "Lax833301Proofs"
