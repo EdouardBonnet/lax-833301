@@ -17,6 +17,7 @@ import Lax833301Proofs.Placement
 import Lax833301Proofs.Reading
 import Lax833301Proofs.RedCounting
 import Lax833301Proofs.SerialOrder
+import Lax833301Proofs.SkeletonLayout
 import Lax833301Proofs.TrackClocks
 import Lax833301Proofs.TrackNames
 import Lax833301Proofs.TrackSizes
