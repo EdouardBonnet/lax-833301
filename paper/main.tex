@@ -3,21 +3,39 @@
 \usepackage[hmargin=24mm,vmargin=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Constant-factor hardness for twin-width at bounded pathwidth}}
+\hypersetup{pdftitle={Constant-Factor Hardness for Twin-Width in Graphs of Bounded Path-Width}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\tww}{\operatorname{tww}}
 \newcommand{\pw}{\operatorname{pw}}
 \newcommand{\td}{\operatorname{td}}
 \newcommand{\vi}{\operatorname{vi}}
-\title{Constant-factor hardness for twin-width\\ at bounded pathwidth}
+\title{Constant-Factor Hardness for Twin-Width\\
+       in Graphs of Bounded Path-Width}
 \author{}\date{}
 \begin{document}
 \maketitle
 
+\begin{abstract}
+Ganian and Rocton (STACS 2026) gave two fixed-parameter algorithms for twin-width.
+With treedepth as parameter, they find a contraction sequence of width at most $q(t)$,
+where $t$ is the twin-width of the input graph and $q$ is a computable function.
+With vertex integrity as parameter, they find an optimal sequence. Both parameters
+are unbounded even on paths, which have pathwidth $1$.
+
+We prove that for every real $c\ge 1$ there are positive integers $k,p$ such that
+it is NP-hard to distinguish
+graphs of twin-width at most $k$ from graphs of twin-width greater than $ck$, even
+when a path decomposition of width at most $p$ is supplied. A constant-factor
+approximation running in fixed-parameter time with respect to pathwidth would
+therefore imply $\mathrm P=\mathrm{NP}$. Our reduction from unary 3-Partition turns
+overlapping intervals in a recursively constructed schedule into distinct red
+neighbors in a contraction sequence.
+\end{abstract}
+
 % lax begin Lax833301.GapHardness
 \begin{theorem}\label{thm:hard}
-For every real $c\ge1$, there are integers $k,p$ for which it is NP-hard to distinguish
+For every real $c\ge1$, there are positive integers $k,p$ for which it is NP-hard to distinguish
 \[
        \tww(G)\le k \qquad\text{from}\qquad \tww(G)>ck
 \]

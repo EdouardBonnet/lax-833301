@@ -20,7 +20,11 @@ width at most $12t^2$. For a negative instance a putative sequence of width
 $Dt^2$ would yield a schedule whose peak conflicts with the red-degree bound.
 -/
 theorem hardness (c : ℝ) (hc : 1 ≤ c) :
-    ∃ k p : ℕ, 0 < k ∧ 0 < p ∧ GapHard c k p := by
+    ∃ k p : ℕ, 0 < k ∧ 0 < p ∧
+      NPHardToDistinguish
+        (onInputs := SuppliedPathDecompositionHasWidthAtMost p)
+        (yes := fun G => twinWidth G ≤ k)
+        (no := fun G => twinWidth G > c * k) := by
   obtain ⟨D,hD,ratio⟩ := Constants.depth c hc
   have hd : 0 < 2*D := by omega
   obtain ⟨B,pack⟩ := BaseSchedule.pack

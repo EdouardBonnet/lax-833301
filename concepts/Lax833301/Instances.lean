@@ -17,7 +17,7 @@ bag size by $p+1$.
 
 namespace Lax833301.Instances
 
-open Lax183560.PathDecomposition Lax434930.PolynomialTime
+open Lax183560.PathDecomposition Lax228581.TwinWidth Lax434930.PolynomialTime
 open Lax434930.NondeterministicPolynomialTime
 
 abbrev Poly (f : Word → Word) := Nonempty (Turing.TM2ComputableInPolyTime id id f)
@@ -27,7 +27,11 @@ structure Input where
   graph : SimpleGraph (Fin n)
   path : PathDecomposition graph
 
-def Input.Bounded (J : Input) (p : ℕ) : Prop := ∀ i, (J.path.bag i).card ≤ p + 1
+/-- The path decomposition supplied with the input has width at most `p`. -/
+def SuppliedPathDecompositionHasWidthAtMost (p : ℕ) (input : Input) : Prop :=
+  ∀ i, (input.path.bag i).card ≤ p + 1
+
+abbrev Input.Bounded (J : Input) (p : ℕ) : Prop := SuppliedPathDecompositionHasWidthAtMost p J
 
 noncomputable def encode {n : ℕ} (G : SimpleGraph (Fin n)) (m : ℕ)
     (bags : Fin m → Finset (Fin n)) : Word := by
@@ -39,10 +43,16 @@ noncomputable def encode {n : ℕ} (G : SimpleGraph (Fin n)) (m : ℕ)
 
 noncomputable def Input.bits (J : Input) : Word := encode J.graph J.path.length J.path.bag
 
-def GapHard (c : ℝ) (k p : ℕ) : Prop :=
+/-- Every language in NP reduces in polynomial time to distinguishing the graph
+properties `yes` and `no`. Every output includes a decomposition satisfying `onInputs`. -/
+def NPHardToDistinguish (onInputs : Input → Prop)
+    (yes no : {n : ℕ} → SimpleGraph (Fin n) → Prop) : Prop :=
   ∀ A : Language, A ∈ NP → ∃ f : Word → Word, Poly f ∧
-    ∀ x, ∃ J : Input, f x = J.bits ∧ J.Bounded p ∧
-      (x ∈ A → Lax228581.TwinWidth.twinWidth J.graph ≤ k) ∧
-      (x ∉ A → c * k < (Lax228581.TwinWidth.twinWidth J.graph : ℝ))
+    ∀ x, ∃ input : Input, f x = input.bits ∧ onInputs input ∧
+      (x ∈ A → yes input.graph) ∧ (x ∉ A → no input.graph)
+
+abbrev GapHard (c : ℝ) (k p : ℕ) : Prop :=
+  NPHardToDistinguish (SuppliedPathDecompositionHasWidthAtMost p)
+    (fun G => twinWidth G ≤ k) (fun G => twinWidth G > c * k)
 
 end Lax833301.Instances
